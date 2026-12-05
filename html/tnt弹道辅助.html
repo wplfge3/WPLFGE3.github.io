@@ -886,7 +886,7 @@
                 
                 <div class="post-date info-break-policy">
                     <i class="far fa-calendar-minus fa-fw"></i>发布日期:&nbsp;&nbsp;
-                    2026-10-03
+                    2026-12-05
                 </div>
                 
 
@@ -907,600 +907,340 @@
 
         <div class="card-content article-card-content">
             <div id="articleContent">
-                <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    <title>计算角度和力度</title>
-    <style>
-      /* 样式定义 */
-      body {
-  ## background-image: url('https://i.hd-r.cn/94f7c6d144a8585c37b304d3643c9d28.png');
-  background-size: cover;
+                <!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TNT 弹道辅助</title>
+<style>
+:root{
+  color-scheme:light;--bg:#f1f4f2;--paper:#fff;--soft:#f3f6f4;--sky:#f5f8f6;--ink:#182e2a;--muted:#546b62;
+  --green:#00785e;--line:#d1ddd6;--grid:#d3dfd8;--target:#ae5026;--frame:#9d761c;
+  --selected:#e7f4ed;--charge:#518f31;--track:#d9e3d7;--button:#f3f7f4;--shadow:0 8px 24px -18px #173c36a8;
 }
-      label {
-        display: block;
-        margin-bottom: 5px;
-      }
-      input {
-        width: 30%;
-        height: 30px;
-        padding: 5px;
-        margin-bottom: 10px;
-        border: 1px solid #ccc;
-        border-radius: 3px;
-      }
-      .input-container {
-        display: flex;
-        align-items: center;
-      }
-      .input-container button {
-        width: 5%; /* 修改按钮宽度 */
-        height: 35px; /* 修改按钮高度 */
-        background-color: yellow;
-        color: red;
-        padding: 5px 10px; /* 修改按钮内边距 */
-        border: none;
-        border-radius: 3px;
-        cursor: pointer;
-      }
-      h3 {
-        margin-top: 20px;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="container">
-      <h1>计算角度和力度</h1>
-      <div id="inputs">
-        <div class="input-container">
-          <button onclick="location.href='https://www.bilibili.com/video/BV18T411s7VM/?vd_source=c50dbc766a1b1e8259ff0a8e3c23dd52'">教程</button>
-          <label for="wind">风   力:</label>
-          <button onclick="decreaseValue('wind')">-</button>
-          <input type="number" id="wind" min="-1000" max="1000" step="2.5" value="0">
-          <button onclick="increaseValue('wind')">+</button>
-        </div>
-        <div class="input-container">
-          <label for="distance">距   离:</label>
-          <button onclick="decreaseValue('distance')">-</button>
-          <input type="number" id="distance" min="0" max="100" step="1" value="0">
-          <button onclick="increaseValue('distance')">+</button>
-        </div>
-        <div class="input-container">
-          <label for="height">高低差:</label>
-          <button onclick="decreaseValue('height')">-</button>
-          <input type="number" id="height" min="-10" max="10" step="0.1" value="0">
-          <button onclick="increaseValue('height')">+</button>
-        </div>
-        <button onclick="calculate()">计算</button>
-      </div>
-      <div id="results" style="display:none">
-        <!-- 结果显示区域 -->
-      </div>
-    </div>
-    <script>
-      // 增加值函数
-     function increaseValue(id) {
-  var input = document.getElementById(id);
-  input.value = (parseFloat(input.value) + parseFloat(input.step)).toFixed(1);
-  input.value = Math.round(input.value * 10) / 10;
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#101b18;--paper:#1a2924;--soft:#22332c;--sky:#14231d;--ink:#e3eee7;--muted:#acc1b4;
+  --green:#89deb6;--line:#384d40;--grid:#34493d;--target:#ffad7e;--frame:#e5c774;
+  --selected:#254435;--charge:#a7d86e;--track:#394e3e;--button:#23362c;--shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Microsoft YaHei",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}button,summary,select{cursor:pointer}
+button{border:1px solid var(--line);background:var(--button);border-radius:8px}
+button:hover:not(:disabled){border-color:var(--green);color:var(--green)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #c68d22;outline-offset:2px}[hidden]{display:none!important}
+.icon{width:1.16em;height:1.16em;display:inline-block;flex:none;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+header{background:#102f29;color:#f4faf4;border-bottom:3px solid #a9d66c}
+header>div,main{max-width:1240px;margin:auto;padding-inline:clamp(12px,3vw,40px)}
+header>div,.actions,.brand,.bar,.zoom,.row-name,.angle-cell,.power-cell,.section-title,.metric-value{display:flex;align-items:center}
+header>div,.bar{justify-content:space-between;gap:12px}header>div{min-height:72px}.brand{gap:10px;font-weight:700}.brand strong{font:900 italic 24px/1 Arial,sans-serif;letter-spacing:-1.7px}.brand .mark{display:grid;place-items:center;width:36px;height:36px;color:#15382b;background:#bbdf76;border-radius:11px}.mark .icon{width:26px;height:26px}.brand span:last-child{border-left:1px solid #587268;padding-left:12px}
+.actions,.zoom{gap:8px}.actions button,.actions a{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;font-size:13px;color:#ecf4eb;text-decoration:none}.actions button{background:#24483e;border-color:#557164}.actions button:hover:not(:disabled){color:#c8ef93;border-color:#c8ef93}
+main{padding-block:22px 40px}h1{font-size:clamp(25px,3vw,34px);letter-spacing:-.045em;line-height:1.2;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(240px,.76fr) minmax(0,1.65fr);gap:16px}
+.panel,details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}
+h2{font-size:18px;line-height:1.3;margin:0}.section-title{gap:9px}.section-title>.icon{color:var(--green);width:24px;height:24px}.count{font:600 12px/1.5 Consolas,monospace;color:var(--muted)}
+label{display:flex;align-items:center;gap:6px;margin:14px 0 5px;font-size:13px;font-weight:650}label .icon{color:var(--green)}
+.field{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;padding:3px;background:var(--soft);border:1px solid var(--line);border-radius:9px}
+.field button{background:var(--paper);font-size:19px;line-height:30px}.field input{border:0;min-width:0;text-align:center;background:transparent;font:650 22px/1.4 Consolas,monospace;appearance:textfield}.field input::-webkit-inner-spin-button{appearance:none}
+small,.panel p,details p,.map-label,.legend{color:var(--muted)}small{display:block;font-size:12px;margin-top:3px}
+select{width:100%;background:var(--soft);padding:7px;border:1px solid var(--line);border-radius:8px}.panel p,details p{font-size:13px;margin:8px 0 0}.panel .error{color:var(--target);font-weight:bold}p:empty{display:none}
+.primary{display:flex;flex-direction:column}.primary .scroll{flex:1 1 0;min-height:300px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.scroll{overflow:auto;margin-top:12px}table{width:100%;border-collapse:separate;border-spacing:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px}th{font-size:12px;color:var(--muted);background:var(--soft)}th:first-child,td:first-child{text-align:left}
+.primary thead{position:sticky;top:0;z-index:1}.choices tr.active td{background:var(--selected)}.choices tr.active td:first-child{box-shadow:inset 3px 0 var(--green)}.choices tbody tr:hover td{background:var(--soft)}
+.row-name,.angle-cell,.power-cell{gap:8px}.row-name{font-weight:650}.row-name .icon{color:var(--muted)}.angle-cell,.power-cell{justify-content:flex-end;font:600 16px/1.4 Consolas,monospace}.angle-cell svg{width:26px;height:21px;color:var(--green)}
+.charge{display:inline-block;position:relative;overflow:hidden;width:clamp(40px,7vw,100px);height:7px;background:var(--track);border-radius:2px}
+.charge::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--power);background:var(--charge)}
+.charge::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--paper) calc(10% - 1px) 10%)}
+.power-cell b{min-width:4ch;font-weight:600}.choices button{font-size:12px;padding:4px 8px;color:var(--green)}.active button{font-weight:bold;border-color:var(--green)}
+.preview-area{margin-top:16px;display:grid;gap:14px}.result{background:linear-gradient(110deg,#123a31,#204a39);border:1px solid #385c48;border-radius:16px;color:#fff;padding:18px 22px;display:flex;align-items:center;gap:clamp(14px,3vw,50px);flex-wrap:wrap}.result h2{font-size:16px;color:#daebdf}.metrics{display:flex;gap:26px}.metric-label{display:block;font-size:12px;color:#d0e0d4}.metrics strong{font:650 32px/1.2 Consolas,monospace;color:#dafa93}.metric-value{gap:10px}.result .charge{--paper:#204738;--track:#405f4c;--charge:#bddf71;width:76px;height:10px}.result .angle-cell svg{width:38px;height:31px;color:#bcdf8c}.result p{font-size:13px;color:#d9e8dc;margin:0}
+.zoom button{width:33px;height:32px;font-size:17px}.zoom output{min-width:6em;text-align:center;font-size:13px;font-weight:650}
+.legend,.map-label{font-size:12px;margin:10px 0 0}.legend b{color:var(--green)}.legend i{color:var(--target);font-style:normal}.map-label{display:block}
+canvas{background:var(--sky);width:100%;height:240px;border-radius:8px;display:block;margin-top:8px}#overview{height:70px}.pan{width:100%;accent-color:var(--green)}
+details{margin-top:16px}summary{font-weight:650}summary .icon{color:var(--green);margin-right:5px}
+@media(max-width:740px){
+ header>div{min-height:57px}.brand{gap:6px}.brand .mark{width:28px;height:28px}.brand span:last-child{padding-left:7px;font-size:13px}.actions{gap:2px}.actions a,.actions button{padding:5px;font-size:12px}
+ main{padding-block:16px 26px}.grid{grid-template-columns:1fr;gap:12px}.panel,details,.result{padding:14px;border-radius:12px}
+ .primary .scroll{flex:auto;min-height:0;max-height:345px}.result{gap:12px 20px}.result p{width:100%}
+ .settings #fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.field{grid-template-columns:22px minmax(0,1fr) 22px;padding:1px}.field input{font-size:17px}.field button{padding:0;font-size:16px}.settings small{font-size:11px}
+ .row-name,.power-cell,.angle-cell{gap:4px}.choices th,.choices td{padding:7px 4px}.choices .charge{width:36px}.angle-cell svg{width:20px}.result .charge{width:51px}
+ .metrics{gap:20px}.bar{flex-wrap:wrap}canvas{height:205px}
+}
+@media(max-width:380px){.actions a .icon,.brand span:last-child{display:none}.power-cell{gap:2px}.choices .charge{width:26px}}
+</style></head>
+<body>
+<header><div><div class="brand"><span class="mark" data-icon="orbit"></span><strong>TNT</strong><span>弹道辅助</span></div><div class="actions"><button id="theme" aria-pressed="false">夜间护眼</button><a href="https://www.bilibili.com/video/BV18T411s7VM/" target="_blank" rel="noopener"><span data-icon="play"></span>原版教程 ↗</a></div></div></header>
+<main><h1>弹道计算器</h1><div class="grid">
+<section class="panel settings"><h2 class="section-title" data-leading="sliders">小地图读数</h2>
+<div id="fields"></div>
+<label for="method" data-leading="method">计算方式</label><select id="method"><option value="chart">经验表 · 高低差修正</option><option value="model">游戏拟合 · 反算力度</option></select>
+<p id="methodHint"></p><p class="error" role="alert" id="error"></p></section>
+<section class="panel primary"><div class="bar"><h2 class="section-title" data-leading="layers">可用打法</h2><span id="count" class="count"></span></div><div class="scroll"><table class="choices"><thead><tr><th>打法</th><th>角度</th><th>蓄力 / 100</th><th>预览</th></tr></thead><tbody id="choices"></tbody></table></div></section></div>
+<div class="preview-area">
+<section class="result" aria-live="polite"><h2 id="resultTitle">推荐打法</h2><div class="metrics"><div><span class="metric-label">发射角度</span><div class="metric-value"><span class="angle-cell" id="resultAngleIcon"></span><strong id="angle">—</strong></div></div><div><span class="metric-label">蓄力刻度</span><div class="metric-value"><strong id="power">—</strong><span class="charge" aria-hidden="true" id="resultCharge"></span></div></div></div><p id="breakdown"></p></section>
+<section class="panel"><div class="bar"><h2 class="section-title" data-leading="orbit">弹道预览</h2><div class="zoom"><button id="zoomOut" aria-label="缩小预览">−</button><output id="span"></output><button id="zoomIn" aria-label="放大预览">＋</button></div></div>
+<div class="legend">● 炮口　<b>━ 模拟轨迹</b>　<i>◎ 目标中心</i></div><canvas id="trajectory" aria-label="弹道预览，每个水平刻度为一距"></canvas>
+<span class="map-label" id="mapLabel">小地图 · 金框为当前视野</span><canvas id="overview" aria-labelledby="mapLabel"></canvas>
+<input type="range" class="pan" id="pan" aria-label="左右移动小地图视野" step="1" hidden><p id="caption"></p></section>
+</div>
+<details><summary>原图力度表与计算依据</summary><p>横列是水平距离（格），纵行是发射角度。表中力度对应无风、同高。小数距离在相邻两格之间线性插值，空白处没有原图数据。</p><div class="scroll"><table id="reference"></table></div>
+<p>经验表按目标高低加减力度。60° 向上按 ≤11、&gt;11 至 20、&gt;20 格分别取每竖屏 9、7、6 力。65° 近距向上按 ≤11 格、每竖屏额外加 2.5 力估算。70° 的近距规则从 4 格起。缺少相应高差口诀的定角打法仅在同高时列出。半抛、高抛沿用原网页的距离分段和基础力度。</p>
+<p>游戏拟合使用参考项目的普通弹丸模型：每格 100 像素，每竖屏 600 像素，重力 0.32，线性阻力系数 0.00466597，水平风加速度为顺风读数 × 0.0022。初速为 0.454893 × 力度的 0.9907993 次方。预览计入普通炮口偏移，按 0.5 力刻度绘制自由飞行轨迹，未计地图障碍物。</p></details></main>
+<script>
+'use strict';
+const rows = {"10":[17.5,28,36,42.5,48,53.5,58,62.5,67,71,75,78.5,82,85.5,89,92,95,98],"20":[13,20.5,26.5,31.5,35.5,39.5,43,46.5,50,53,56,59,61.5,64,66.5,69,71.5,74,76.5,78.5,81,83,85.5,87.5],"30":[11,18,23,27,31,34.5,38,41,43,44.5,48.5,52,54.5,56.5,59,61.5,63.5,65.5,68,70,72,74,76,78],"45":[10,17,21.5,26,29.5,33,36,39,42,45,47.5,50,52.5,55,57.5,59.5,62,64,66.5,68.5,70.5,72.5,74.5,76.5],"50":[10,17,22,26,30,33.5,37,40,43,46,48.5,51,54,56,58.5,61,63.5,66,68,70,72.5,74.5,76.5,79],"55":[10.5,17.5,22.5,27,31,35,38.5,41.5,44.5,47.5,50.5,53.5,56,58.5,61.5,64,66.5,68.5,71,73.5,76,78,80.5,82.5],"60":[11,18.5,24,29,33,37,40.5,44,47.5,50.5,52.5,56.5,59.5,62.5,65.5,68,70.5,73.5,76,78.5,81,83.5,86,88.5],"65":[12,20,26,31,37,40,44,48,51.5,55,58.5,62,65,68,71.5,74,77,80,83,86,89,92,94.5,97],"70":[14,22,29,34.5,40,45,49,53.5,58,62,65.5,69.5,73,77,80.5,84,87.5,91,94,98],"75":[15.5,25.5,33.5,40,46.5,52.5,58,63,68,73,78,82.5,87,91.5,96],"80":[19,32,42,51,59,67,74,81,88,94,100]};
+const $ = id => document.getElementById(id);
+const format = n => String(Number(n.toFixed(2)));
+const signed = n => (n > 0 ? '+' : '') + format(n);
+const glyphs={
+  orbit:'<path d="M3 19C6 5 14 2 20 12M3 20h17"/><circle cx="20" cy="14" r="2"/>',
+  play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+  sliders:'<path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+  layers:'<path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/>',
+  distance:'<path d="M3 6v12m18-12v12M4 12h16m-13-3-3 3 3 3m10-6 3 3-3 3"/>',
+  height:'<path d="M4 19h6M14 5h6M12 5v14m-3-11 3-3 3 3m-6 8 3 3 3-3"/>',
+  wind:'<path d="M2 9h12a3 3 0 1 0-3-3M4 13h14a3 3 0 1 0-2.5-4.5M2 17h8a2.5 2.5 0 1 1-2.4 3.2"/>',
+  method:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7 8h10M7 12h3m4 0h3m-10 4h3m4 0h3"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  high:'<path d="M3 20C8-1 15-1 21 20"/>',
+  half:'<path d="M3 20Q12 1 21 20"/>',
+  fixed:'<path d="M4 18h16M4 18l13-12"/>'
+};
+function icon(name){
+  return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+glyphs[name]+'</svg>';
+}
+function angleIcon(degrees){
+  const radians=degrees*Math.PI/180;
+  const point=radius=>[3+radius*Math.cos(radians),20-radius*Math.sin(radians)].join(' ');
+  return '<svg class="icon" viewBox="0 0 26 23" aria-hidden="true"><path d="M3 20h21M3 20L'+point(19)+'"/><path d="M11 20A8 8 0 0 0 '+point(8)+'"/></svg>';
+}
+for(const el of document.querySelectorAll('[data-leading]')) el.insertAdjacentHTML('afterbegin',icon(el.dataset.leading));
+for(const el of document.querySelectorAll('[data-icon]')) el.innerHTML=icon(el.dataset.icon);
+const fields = [
+  ['distance','水平距离',12,1,100,.5,'填两人横坐标之差。标准一屏 12 距，每格 1 距。'],
+  ['height','目标高低差',0,-10,10,.1,'按竖屏高度计。目标高半屏填 +0.5，低半屏填 −0.5。'],
+  ['wind','相对风力',0,-1000,1000,.5,'风吹向目标填正数，吹向自己填负数。']
+];
+for (const [id,label,value,min,max,step,hint] of fields) {
+  $('fields').insertAdjacentHTML('beforeend', '<div><label for="'+id+'">'+icon(id)+label+'</label><div class="field"><button data-step="-1" aria-label="减少'+label+'">−</button><input type="number" id="'+id+'" min="'+min+'" max="'+max+'" step="any" value="'+value+'" aria-describedby="'+id+'Hint"><button data-step="1" aria-label="增加'+label+'">+</button></div><small id="'+id+'Hint">'+hint+'</small></div>');
+  const input = $(id);
+  for (const button of input.parentNode.querySelectorAll('button')) button.onclick = () => {
+    input.value = format(Math.max(min,Math.min(max,(input.valueAsNumber || 0) + Number(button.dataset.step)*step)));
+    render();
+  };
+  input.oninput = render;
 }
 
-function decreaseValue(id) {
-  var input = document.getElementById(id);
-  input.value = (parseFloat(input.value) - parseFloat(input.step)).toFixed(1);
-  input.value = Math.round(input.value * 10) / 10;
+const drag = .00466597, gravity = .32, windScale = .0022;
+const travel = t => -Math.expm1(-drag*t)/drag;
+const drift = t => (t-travel(t))/drag;
+// Coordinates are positive toward the target and upward, relative to the muzzle.
+function position(angle,power,wind,t) {
+  const r = angle*Math.PI/180, speed = .454893*power**.9907993;
+  return {x:speed*Math.cos(r)*travel(t)+wind*windScale*drift(t),
+          y:speed*Math.sin(r)*travel(t)-gravity*drift(t)};
 }
-      // 计算函数
-      function calculate() {
-        // 计算逻辑
-      }
-    </script>
-  </body>
-</html>
-
-        <h3>计算结果</h3>
-        <p><span id="angle1"></span></p>
-        <p><span id="power1"></span></p>
-        
-        <p><span id="angle2"></span></p>
-        <p><span id="power2"></span></p>
-
-
-
-        
-        <p><span id="angle5"></span></p>
-        <p><span id="power5"></span></p>
-        
-        <p><span id="angle6"></span></p>
-        <p><span id="power6"></span></p>
-
-        <p><span id="angle9"></span></p>
-        <p><span id="power9"></span></p>
-        <p><span id="angle11"></span></p>
-        <p><span id="power11"></span></p>
-        <p><span id="angle7"></span></p>
-        <p><span id="power7"></span></p>
-        
-        <p><span id="angle8"></span></p>
-        <p><span id="power8"></span></p>
-        
-        
-        <p><span id="angle10"></span></p>
-        <p><span id="power10"></span></p>
-
-       
-        
-        
-        <p><span id="angle13"></span></p>
-        <p><span id="power13"></span></p>
-        
-        <p><span id="angle3"></span></p>
-        <p><span id="power3"></span></p>
-        
-
-
-
-
-        <p><span id="angle4"></span></p>
-        <p><span id="power4"></span></p>
-        <p><span id="angle12"></span></p>
-        <p><span id="power12"></span></p>
-
-
-      </div>
-    </div>
-    <script>
-      function calculate() {
-        var wind = parseFloat(document.getElementById("wind").value);
-        var distance = parseFloat(document.getElementById("distance").value);
-        var height = parseFloat(document.getElementById("height").value);
-       
-        var angle1 = 0;
-        var power1 = 95;
-        if (height < 0) {
-        if (distance <= 16) {
-         angle1 = 90 - distance - wind / 2.5
-        power1 = 95 + height / 0.3
-        } else if (distance <= 20) {
-        angle1 = 89 - distance - wind / 2.5
-        power1 = 95 + height / 0.3
-        } else if (distance <= 100) {
-        angle1 = 88 - distance - wind / 2.5
-        power1 = 95 + height / 0.3
-        } else {
-        angle1 = null;
-        power1 = null;
-
-        }
-        } else{
-  if (distance <= 16) {
-    angle1 = 90 - distance - wind / 2.5
-    power1 = 95 + height / 0.2
-  } else if (distance <= 20) {
-    angle1 = 89 - distance - wind / 2.5
-    power1 = 95 + height / 0.2
-  } else if (distance <= 100) {
-    angle1 = 88 - distance - wind / 2.5
-    power1 = 95 + height / 0.2
-  } else {
-    angle1 = null;
-    power1 = null;
+function bisect(lo,hi,reached) {
+  for (let i=0;i<55;i++) {
+    const mid=(lo+hi)/2;
+    if (reached(mid)) hi=mid; else lo=mid;
+  }
+  return (lo+hi)/2;
+}
+function modelPower(angle,dx,dy,wind) {
+  const r=angle*Math.PI/180, tangent=Math.tan(r);
+  // Eliminate initial speed from the two displacement equations, then recover it.
+  const requiredDrift=(dx*tangent-dy)/(gravity+wind*windScale*tangent);
+  if (!(requiredDrift>0 && requiredDrift<=drift(5000))) return NaN;
+  const t=bisect(0,5000,time=>drift(time)>=requiredDrift);
+  const speed=(dx-wind*windScale*requiredDrift)/(Math.cos(r)*travel(t));
+  return (speed/.454893)**(1/.9907993);
+}
+function heightRate(angle,d,h) {
+  if (h===0) return 0;
+  switch (angle) {
+    case 20:return h<0?20:NaN;
+    case 30:return h<0?12:NaN;
+    case 45:return 9;
+    case 50:return 8;
+    case 55:return 7;
+    case 60:return h<0?6:d<=11?9:d<=20?7:6;
+    case 65:return h<0?5:d<=11?8.5:6;
+    case 70:return d<4?NaN:d<=8?8:h<0?6:5;
+    case 80:return 5;
+    default:return NaN;
   }
 }
-
-
-
-
-
-if (height < 0) {
-    if (distance <= 9) {
-      angle2 = 90 - 2 * distance - wind / 2.5
-      power2 = 58 + height / 0.2
-    } else if (distance <= 12) {
-      angle2 = 90 - 2 * distance - wind / 2.5
-      power2 = 62 + height / 0.2
-    } else if (distance <= 15) {
-      angle2 = 90 - 2 * distance - wind / 2.5
-      power2 = 65 + height / 0.2
-    } else if(distance <=100){
-      angle2 = 0
-      power2 = 0
-    }else {
-    angle1 = null
-    power1 = null
-  }
-    } else {
-
-      if (distance <= 9) {
-        angle2 = 90 - 2 * distance - wind / 2.5
-        power2 = 58 + height / 0.15
-      } else if (distance <= 12) {
-        angle2 = 90 - 2 * distance - wind / 2.5
-        power2 = 62 + height / 0.15
-      } else if (distance <= 15) {
-        angle2 = 90 - 2 * distance - wind / 2.5
-        power2 = 65 + height / 0.15
-      } else if(distance <=100){
-      angle2 = 0
-      power2 = 0
-    }else {
-    angle1 = null
-    power1 = null
-  }
+function solve(d,h,w,method) {
+  const dx=d*100-34, dy=h*600-10;
+  const candidates=[];
+  function add(key,name,angle,base,delta) {
+    if (!(angle>0 && angle<90)) return;
+    const physics=modelPower(angle,dx,dy,w);
+    if (!Number.isFinite(physics)) return;
+    let raw=physics, note='模型反算 '+format(raw)+' 力';
+    if (method==='chart') {
+      const windDelta=w===0?0:physics-modelPower(angle,dx,dy,0);
+      raw=base+delta+windDelta;
+      note='基础 '+format(base)+' 力　高差 '+signed(delta)+'　风力 '+signed(windDelta);
     }
-
-  
-    
-
-
-
-
-
-
-var angle3 = 10;
-var power3 = 95;
-if (distance <= 18) {
-          var powers = [17.5, 28, 36, 42.5, 48, 53.5, 58, 62.5, 67, 71, 75, 78.5, 82, 85.5, 89, 92, 95, 98];
-var power3 = powers[distance - 1] + height / 0.083;
-} else if(distance <=100){
-      angle3 = 0
-      power3 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
+    if (!(raw>0 && raw<=100)) return;
+    const power=Math.round(raw*2)/2;
+    if (power>0) candidates.push({key,name,angle,power,note});
   }
-
-
-
-var angle4 = 20;
-        var power4 = 95;
-if (distance <= 24) {
-          var powers = [13, 20.5, 26.5, 31.5, 35.5, 39.5, 43, 46.5, 50, 53, 56, 59, 61.5, 64, 66.5, 69, 71.5, 74, 76.5, 78.5, 81, 83, 85.5, 87.5];
-var power4 = powers[distance - 1] + height / 0.083;
-} else if(distance <=100){
-      angle4 = 0
-      power4 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
+  const angles=Object.keys(rows).map(Number);
+  if(method==='model') angles.push(40);
+  for(const angle of angles.sort((a,b)=>a-b)){
+    const row=rows[angle];
+    let base=0;
+    if(method==='chart'){
+      if(d>row.length) continue;
+      const lo=Math.floor(d),hi=Math.ceil(d);
+      base=row[lo-1]+(row[hi-1]-row[lo-1])*(d-lo);
+    }
+    add(String(angle),'定角',angle,base,h*heightRate(angle,d,h));
   }
-
-
-
-
-var angle5 = 30;
-        var power5 = 95;
-
-if (distance <= 24) {
-          var powers = [11, 18, 23, 27, 31, 34.5, 38, 41, 43, 44.5, 48.5, 52, 54.5, 56.5, 59, 61.5, 63.5, 65.5, 68, 70, 72, 74, 76, 78];
-var power5 = powers[distance - 1] + height / 0.083;
-} else if(distance <=100){
-      angle5 = 0
-      power5 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
+  // Choose a whole-degree lob angle; wind drift is already accounted for by add().
+  // Chart lob baseline is defined at the no-wind recipe angle, so account for the
+  // change of angle before applying the same-angle wind correction.
+  function lob(key,name,angle,base,rate){
+    const actual=Math.round(angle)+Math.trunc(w/2.5);
+    if(actual<1 || actual>89 || angle<=0 || angle>=90) return;
+    const shift=method==='chart' && actual!==angle ?
+      modelPower(actual,dx,dy,0)-modelPower(angle,dx,dy,0):0;
+    add(key,name,actual,base+shift,h*rate);
   }
-
-
-
-var angle6 = 45;
-        var power6 = 95;
-if (distance <= 24) {
-          var powers = [10, 17, 21.5, 26, 29.5, 33, 36, 39, 42, 45, 47.5, 50, 52.5, 55, 57.5, 59.5, 62, 64, 66.5, 68.5, 70.5, 72.5, 74.5, 76.5];
-var power6 = powers[distance - 1] + height / 0.111;
-} else if(distance <=100){
-      angle6 = 0
-      power6 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
-  }
-
-
-
-var angle7 = 50;
-        var power7 = 95;
-if (distance <= 24) {
-          var powers = [10, 17, 22, 26, 30, 33.5, 37, 40, 43, 46, 48.5, 51, 54, 56, 58.5, 61, 63.5, 66, 68, 70, 72.5, 74.5, 76.5, 70];
-var power7 = powers[distance - 1] + height / 0.125;
-} else if(distance <=100){
-      angle7 = 0
-      power7 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
-  }
-
-
-var angle8 = 55;
-        var power8 = 95;
-if (distance <= 24) {
-          var powers = [10.5, 17.5, 22.5, 27, 31, 35, 38.5, 41.5, 44.5, 47.5, 50.5, 53.5, 56, 58.5, 61.5, 64, 66.5, 68.5, 71, 73.5, 76, 78, 80.5, 82.5];
-var power8 = powers[distance - 1] + height / 0.143;
-} else if(distance <=100){
-      angle8 = 0
-      power8 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
-  }
-
-
-
-var angle9 = 60;
-var power9 = null;
-if(height<0){
-        var powers = [11, 18.5, 24, 29, 33, 37, 40.5, 44, 47.5, 50.5, 52.5, 56.5, 59.5, 62.5, 65.5, 68, 70.5, 73.5, 76, 78.5, 81, 83.5, 86, 88.5]
-        power9 = powers[distance - 1] + height / 0.167;
-} else if (distance <= 11) {
-          var powers = [11, 18.5, 24, 29, 33, 37, 40.5, 44, 47.5, 50.5, 52.5];
-          power9 = powers[distance - 1] + height / 0.111;
-} else if (distance > 11 && distance <= 20) {
-       var powers = [11, 18.5, 24, 29, 33, 37, 40.5, 44, 47.5, 50.5, 52.5, 56.5, 59.5, 62.5, 65.5, 68, 70.5, 73.5, 76, 78.5, 81, 83.5, 86, 88.5];
-       power9 = powers[distance - 1] + height / 0.143;
-} else if (distance <= 24) {
- var powers = [11, 18.5, 24, 29, 33, 37, 40.5, 44, 47.5, 50.5, 52.5, 56.5, 59.5, 62.5, 65.5, 68, 70.5, 73.5, 76, 78.5, 81, 83.5, 86, 88.5];
- power9 = powers[distance - 1] + height / 0.167;
-} else if(distance <=100){
-      angle9 = 0
-      power9 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
-  }
-
-
-
-var angle10 = 65;
-var power10 = null;
-if(height<0){
-        var powers = [12, 20, 26, 31, 37, 40, 44, 48, 51.5, 55, 58.5, 62, 65, 68, 71.5, 74, 77, 80, 83, 86, 89, 92, 94.5, 97]
-        var power10 = powers[distance - 1] + height / 0.2;
-}else{ 
-if (distance <= 11) {
-          var powers = [12, 20, 26, 31, 37, 40, 44, 48, 51.5, 55, 58.5];
-          var power10 = powers[distance - 1] + height / 0.167 + 3;
-
-
-} else if (distance> 11&&distance <=20) {
-       var powers = [12, 20, 26, 31, 37, 40, 44, 48, 51.5, 55, 58.5, 62, 65, 68, 71.5, 74, 77, 80, 83, 86, 89, 92, 94.5, 97];
-       var power10 = powers[distance - 1] + height / 0.167 + 2;
-} else if(distance>20&&distance <=24) {
- var powers = [12, 20, 26, 31, 37, 40, 44, 48, 51.5, 55, 58.5, 62, 65, 68, 71.5, 74, 77, 80, 83, 86, 89, 92, 94.5, 97];
- var power10 = powers[distance - 1] + height / 0.167;
-} else if(distance <=100){
-      angle10 = 0
-      power10 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
-  }
+  lob('high','高抛',(d<=16?90:d<=20?89:88)-d,95,h<0?3:5);
+  if(d<=15) lob('half','半抛',90-2*d,d<=9?58:d<=12?62:65,h<0?5:7);
+  return candidates;
 }
 
-
-
-
-
-
-
-
-var angle11 = 70;
-var power11 = null;
-if(height<0){
-if (distance <= 8) {
-          var powers = [14, 22, 29, 34.5, 40, 45, 49, 53.5];
-var power11 = powers[distance - 1] + height / 0.125;
-
-} else if(distance <=20) {
-       var powers = [14, 22, 29, 34.5, 40, 45, 49, 53.5, 58, 62, 65.5, 69.5, 73, 77, 80.5, 84, 87.5, 91, 94, 98];
-var power11 = powers[distance - 1] + height / 0.167;
-}else if(distance <=100){
-      angle11 = 0
-      power11 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
+const spans=[6,9,12,15,18,20];
+let zoomIndex=spans.indexOf(12);
+function zoom(step){
+  zoomIndex=Math.max(0,Math.min(spans.length-1,zoomIndex+step));
+  draw();
+}
+$('zoomIn').onclick=()=>zoom(-1);
+$('zoomOut').onclick=()=>zoom(1);
+$('pan').oninput=()=>{ $('pan').dataset.start=$('pan').value; draw(); };
+function applyTheme(dark){
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('theme').setAttribute('aria-pressed',String(dark));
+  $('theme').innerHTML=icon(dark?'sun':'moon')+(dark?'切换日间':'夜间护眼');
+}
+let initialDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+try{
+  const saved=localStorage.getItem('tnt-preview-theme');
+  if(saved) initialDark=saved==='dark';
+}catch{}
+applyTheme(initialDark);
+$('theme').onclick=()=>{
+  applyTheme(document.documentElement.dataset.theme!=='dark');
+  try{localStorage.setItem('tnt-preview-theme',document.documentElement.dataset.theme)}catch{}
+  draw();
+};
+function surface(canvas){
+  const {width,height}=canvas.getBoundingClientRect(), ratio=window.devicePixelRatio||1;
+  canvas.width=Math.round(width*ratio); canvas.height=Math.round(height*ratio);
+  const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
+  return {ctx,width,height};
+}
+let selection=null, current=null;
+function draw() {
+  const {ctx,width,height}=surface($('trajectory')), mini=surface($('overview'));
+  const span=spans[zoomIndex],pan=$('pan');
+  $('span').textContent='一屏 '+span+' 距';
+  $('zoomIn').disabled=zoomIndex===0;
+  $('zoomOut').disabled=zoomIndex===spans.length-1;
+  pan.hidden=!current;
+  $('mapLabel').textContent='小地图 · 金框为当前视野';
+  if(!current || width<1) return;
+  const {shot,d,h,w}=current;
+  const dx=d*100-34,dy=h*600-10;
+  const point=t=>position(shot.angle,shot.power,w,t);
+  const top=Math.log1p(.454893*shot.power**.9907993*Math.sin(shot.angle*Math.PI/180)*drag/gravity)/drag;
+  const topY=point(top).y;
+  const endY=dy<=topY?dy:Math.min(0,dy);
+  const descending=bisect(top,5000,t=>point(t).y<=endY);
+  let end=descending;
+  if (dy>0 && dy<topY) {
+    const ascending=bisect(0,top,t=>point(t).y>=dy);
+    if (Math.abs(point(ascending).x-dx)<Math.abs(point(descending).x-dx)) end=ascending;
   }
-
-
-}else if(height>=0){
-  if (distance <= 8) {
-          var powers = [14, 22, 29, 34.5, 40, 45, 49, 53.5];
-          var power11 = powers[distance - 1] + height / 0.125;
-
-} else if(distance <=20) {
-       var powers = [14, 22, 29, 34.5, 40, 45, 49, 53.5, 58, 62, 65.5, 69.5, 73, 77, 80.5, 84, 87.5, 91, 94, 98];
-       var power11 = powers[distance - 1] + height / 0.2;
-}else if(distance <=100){
-      angle11 = 0
-      power11 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
+  const pts=Array.from({length:201},(_,i)=>point(end*i/200));
+  // The distance ruler starts at the player. The muzzle is 34 world pixels ahead.
+  const cell=x=>(x+34)/100;
+  const mapMin=Math.floor(Math.min(0,...pts.map(p=>cell(p.x))));
+  const mapMax=Math.ceil(Math.max(20,d,...pts.map(p=>cell(p.x))));
+  const start=Math.max(mapMin,Math.min(mapMax-span,Number(pan.dataset.start||0)));
+  pan.min=mapMin;pan.max=mapMax-span;pan.value=start;pan.hidden=mapMax-mapMin<=span;
+  const css=getComputedStyle(document.documentElement),color=name=>css.getPropertyValue(name).trim();
+  const grid=color('--grid'),ink=color('--ink'),line=color('--green'),target=color('--target');
+  const ymin=Math.min(0,dy,...pts.map(p=>p.y)),ymax=Math.max(0,dy,...pts.map(p=>p.y));
+  const Y=y=>height-30-(y-ymin)/(ymax-ymin||1)*(height-50);
+  const pad=15, tick=(width-2*pad)/span, ruler=c=>pad+(c-start)*tick, X=x=>ruler(cell(x));
+  ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.textAlign='center';ctx.font='12px system-ui';ctx.fillStyle=ink;
+  ctx.beginPath();
+  for(let i=0;i<=span;i++){
+    const x=ruler(start+i);ctx.moveTo(x,8);ctx.lineTo(x,height-20);
+    if(tick>=22||i%2===0||i===span)ctx.fillText(String(start+i),x,height-5);
   }
-
-
-
-
-var angle12 = 75;
-var power12 = null;
-        var power12 = 95;
-if (distance <= 15) {
-          var powers = [15.5, 25.5, 33.5, 40, 46.5, 52.5, 58, 63, 68, 73, 78, 82.5, 87, 91.5, 96];
-var power12 = powers[distance - 1];
-} else if(distance <=100){
-      angle12 = 0
-      power12 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
+  ctx.stroke();
+  function plot(context,x,y,radius){
+    context.strokeStyle=line;context.lineWidth=radius>5?3:1.5;context.beginPath();
+    pts.forEach((p,i)=>i?context.lineTo(x(p.x),y(p.y)):context.moveTo(x(p.x),y(p.y)));context.stroke();
+    context.fillStyle=ink;context.beginPath();context.arc(x(0),y(0),radius*.65,0,Math.PI*2);context.fill();
+    context.strokeStyle=target;context.beginPath();context.arc(x(dx),y(dy),radius,0,Math.PI*2);context.stroke();
+    context.fillStyle=target;context.beginPath();context.arc(x(dx),y(dy),1.5,0,Math.PI*2);context.fill();
   }
-
-
-
-
-
-var angle13 = 80;
-var power13 = 95;
-if (distance <= 11) {
-          var powers = [19, 32, 42, 51, 59, 67, 74, 81, 88, 94, 100];
-          var power13 = powers[distance - 1] + height / 0.2;
-} else if(distance <=100){
-      angle13 = 0
-      power13 = 0
-    }else {
-    angle1 = null;
-    power1 = null;
-  }
-  }
-
-
-
-
-
-
-        document.getElementById("angle1").innerHTML = "高抛角度: " + angle1.toFixed(2);
-        document.getElementById("power1").innerHTML = "高抛力度: " + power1.toFixed(2);
-        document.getElementById("angle1").style.color = "green"; 
-        document.getElementById("power1").style.color = "green";
-       
-        if (angle2 === 0 || power2 === 0 ) {
-  document.getElementById("angle2").innerHTML = "N/A";
-  document.getElementById("power2").innerHTML = "N/A";
-} else {
-  document.getElementById("angle2").innerHTML = "半抛角度（小于15距）: " + angle2.toFixed(2);
-  document.getElementById("power2").innerHTML = "半抛力度（小于15距）: " + power2.toFixed(2);
-  document.getElementById("angle2").style.color = "green"; 
-  document.getElementById("power2").style.color = "green";
+  ctx.save();ctx.beginPath();ctx.rect(pad-7,0,width-2*pad+14,height-18);ctx.clip();plot(ctx,X,Y,6);ctx.restore();
+  const miniX=c=>8+(c-mapMin)/(mapMax-mapMin)*(mini.width-16);
+  const miniY=y=>mini.height-10-(y-ymin)/(ymax-ymin||1)*(mini.height-20);
+  plot(mini.ctx,x=>miniX(cell(x)),miniY,3);
+  mini.ctx.strokeStyle=color('--frame');mini.ctx.lineWidth=2;
+  mini.ctx.strokeRect(miniX(start),3,miniX(start+span)-miniX(start),mini.height-6);
+  $('mapLabel').textContent='小地图 · 金框 '+start+'～'+(start+span)+' 距　｜　目标 '+format(d)+' 距'+(d<start?'（框外左侧）':d>start+span?'（框外右侧）':'');
+  const miss=(point(end).x-dx)/100;
+  $('caption').textContent='横向每格 1 距，纵向按弧高缩放。'+(dy>topY?'模拟最高点低于目标。':(end<top?'上升':'下降')+'至目标高度时，模拟位置'+(Math.abs(miss)<.005?'与目标水平对齐。':(miss>0?'越过目标 ':'距目标还差 ')+format(Math.abs(miss))+' 距。'));
 }
-
-
-
-if (angle5 === 0 || power5 === 0 ) {
-  document.getElementById("angle5").innerHTML = " N/A";
-  document.getElementById("power5").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle5").innerHTML = "常用角度-30: " + angle5.toFixed(2);
-        //document.getElementById("angle5").style.color = "purple"; 
-        document.getElementById("power5").innerHTML = "常用角度-30: " + power5.toFixed(2);
-        document.getElementById("power5").style.color = "red";
+function render(){
+  const [d,h,w]=fields.map(([id])=>$(id).valueAsNumber);
+  const valid=fields.every(([id])=>Number.isFinite($(id).valueAsNumber)&&$(id).validity.valid);
+  const method=$('method').value;
+  $('methodHint').textContent=method==='chart'?'按原图取基础力度，风力用游戏模型估算。':'按参考游戏的风、重力和阻力反算，结果取最近的 0.5 力。';
+  const options=valid?solve(d,h,w,method):[];
+  const rank={high:0,half:1};
+  options.sort((a,b)=>(rank[a.key]??2)-(rank[b.key]??2));
+  const preferred=options.find(s=>s.key==='45')||options.filter(s=>s.name==='定角').sort((a,b)=>Math.abs(a.angle-45)-Math.abs(b.angle-45))[0]||options[0];
+  const shot=options.find(s=>s.key===selection)||preferred;
+  if(!shot||shot.key!==selection) selection=null;
+  $('error').textContent=!valid?'请填完整读数：距离 1～100 格，高差 −10～10 竖屏，风力 −1000～1000。':!shot?'当前方式没有可用打法。请核对读数或切换计算方式。':'';
+  $('resultTitle').textContent=shot?(selection?'已选打法':'推荐打法')+' · '+shot.name:'推荐打法';
+  $('angle').textContent=shot?format(shot.angle)+'°':'—';
+  $('power').textContent=shot?format(shot.power):'—';
+  $('resultAngleIcon').innerHTML=shot?angleIcon(shot.angle):'';
+  $('resultCharge').hidden=!shot;
+  $('resultCharge').style.setProperty('--power',(shot?.power??0)+'%');
+  $('count').textContent=options.length+' 种打法';
+  $('breakdown').textContent=shot?shot.note+'　｜　取至 0.5 力':'';
+  $('choices').innerHTML=options.map(s=>`
+    <tr class="${s===shot?'active':''}">
+      <td><span class="row-name">${icon(s.key==='high'||s.key==='half'?s.key:'fixed')}${s.name}</span></td>
+      <td><span class="angle-cell">${angleIcon(s.angle)}${s.angle}°</span></td>
+      <td><span class="power-cell"><span aria-hidden="true" class="charge" style="--power:${s.power}%"></span><b>${s.power}</b></span></td>
+      <td><button data-key="${s.key}" aria-pressed="${s===shot}" aria-label="预览${s.name}${s.angle}度">${s===shot?'已选':'查看'}</button></td>
+    </tr>`).join('');
+  current=shot?{shot,d,h,w}:null;
+  $('caption').textContent='等待可用参数';draw();
 }
+$('choices').onclick=e=>{if(e.target.dataset.key){selection=e.target.dataset.key;render()}};
+$('method').onchange=render;
+$('reference').innerHTML='<thead><tr><th>角度／格</th>'+Array.from({length:24},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'</tr></thead><tbody>'+Object.entries(rows).map(([a,row])=>'<tr><th>'+a+'°</th>'+Array.from({length:24},(_,i)=>'<td>'+(row[i]??'—')+'</td>').join('')+'</tr>').join('')+'</tbody>';
+window.addEventListener('resize',draw);render();
+</script></body></html>
 
-
-
-
-
-
-if (angle6 === 0 || power6 === 0 ) {
-  document.getElementById("angle6").innerHTML = " N/A";
-  document.getElementById("power6").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle6").innerHTML = "常用角度-45: " + angle6.toFixed(2);
-        //document.getElementById("angle6").style.color = "purple"; 
-       
-        document.getElementById("power6").innerHTML = "常用力度-45: " + power6.toFixed(2);
-        document.getElementById("power6").style.color = "red";
-        
-}
-
-
-if (angle9 === 0 || power9 === 0 ) {
-  document.getElementById("angle9").innerHTML = " N/A";
-  document.getElementById("power9").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle9").innerHTML = "常用角度-60: " + angle9.toFixed(2);
-        //document.getElementById("angle9").style.color = "purple"; 
-        document.getElementById("power9").innerHTML = "常用力度-60: " + power9.toFixed(2);
-        document.getElementById("power9").style.color = "red";
-}
-
-
-if (angle11 === 0 || power11 === 0 ) {
-  document.getElementById("angle11").innerHTML = " N/A";
-  document.getElementById("power11").innerHTML = " N/A";
-} else {
-
-        //document.getElementById("angle11").innerHTML = "常用角度-70: " + angle11.toFixed(2);
-        //document.getElementById("angle11").style.color = "purple"; 
-        
-        document.getElementById("power11").innerHTML = "常用力度-70: " + power11.toFixed(2);
-        document.getElementById("power11").style.color = "red";
-}
-
-
-if (angle7 === 0 || power7 === 0 ) {
-  document.getElementById("angle7").innerHTML = " N/A";
-  document.getElementById("power7").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle7").innerHTML = "角度-50: " + angle7.toFixed(2);
-        //document.getElementById("angle7").style.color = "orange";
-        document.getElementById("power7").innerHTML = "力度-50: " + power7.toFixed(2);
-}
-
-if (angle8 === 0 || power8 === 0 ) {
-  document.getElementById("angle8").innerHTML = " N/A";
-  document.getElementById("power8").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle8").innerHTML = "角度-55: " + angle8.toFixed(2);
-        //document.getElementById("angle8").style.color = "orange";
-        document.getElementById("power8").innerHTML = "力度-55: " + power8.toFixed(2);
-}
-      
-if (angle10 === 0 || power10 === 0 ) {
-  document.getElementById("angle10").innerHTML = " N/A";
-  document.getElementById("power10").innerHTML = " N/A";
-} else {
-
-        //document.getElementById("angle10").innerHTML = "角度-65: " + angle10.toFixed(2);
-        //document.getElementById("angle10").style.color = "orange";
-        document.getElementById("power10").innerHTML = "角度-65: " + power10.toFixed(2);
-}
-      
-if (angle12 === 0 || power12 === 0 ) {
-  document.getElementById("angle12").innerHTML = " N/A";
-  document.getElementById("power12").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle12").innerHTML = "仅高低差0，角度-75: " + angle12.toFixed(2);
-        document.getElementById("power12").innerHTML = "力度75(仅高低差为0): " + power12.toFixed(2);
-        document.getElementById("power12").style.color = "purple";
-}
-
-if (angle13 === 0 || power13 === 0 ) {
-  document.getElementById("angle13").innerHTML = " N/A";
-  document.getElementById("power13").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle13").innerHTML = "角度-80: " + angle13.toFixed(2);
-        //document.getElementById("angle13").style.color = "orange";
-        document.getElementById("power13").innerHTML = "力度-80: " + power13.toFixed(2);
-}
-
-
-if (angle3 === 0 || power3 === 0 ) {
-  document.getElementById("angle3").innerHTML = " N/A";
-  document.getElementById("power3").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle3").innerHTML = "角度10(仅高低差为0): " + angle3.toFixed(2);
-        document.getElementById("power3").innerHTML = "力度10(仅高低差为0): " + power3.toFixed(2);
-        //document.getElementById("angle3").style.color = "blue"; 
-        document.getElementById("power3").style.color = "purple";
-}
-
-if (angle4 === 0 || power4 === 0 ) {
-  document.getElementById("angle4").innerHTML = " N/A";
-  document.getElementById("power4").innerHTML = " N/A";
-} else {
-        //document.getElementById("angle4").innerHTML = "角度20(仅高低差为0): " + angle4.toFixed(2);
-        document.getElementById("power4").innerHTML = "角度20(仅高低差为0): " + power4.toFixed(2);
-       //document.getElementById("angle4").style.color = "blue"; 
-        document.getElementById("power4").style.color = "purple";
-}
-        document.getElementById("results").style.display = "block";
-      }
-    
-    </script>
-  </body>
                 
             </div>
             <hr/>
@@ -1662,7 +1402,7 @@ if (angle4 === 0 || power4 === 0 ) {
                     </div>
                     <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-10-03
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-05
                             </span>
                         <span class="publish-author">
                             
@@ -1700,7 +1440,7 @@ if (angle4 === 0 || power4 === 0 ) {
                     </div>
                     <div class="publish-info">
                             <span class="publish-date">
-                                <i class="far fa-clock fa-fw icon-date"></i>2026-10-03
+                                <i class="far fa-clock fa-fw icon-date"></i>2026-12-05
                             </span>
                         <span class="publish-author">
                             
